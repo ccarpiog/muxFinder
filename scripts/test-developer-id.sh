@@ -35,7 +35,10 @@ printf 'Developer ID selection tests passed.\n'
 # Artifact verification must reject the wrong leaf certificate and extraction failures.
 SECURITY_FAIL=0
 DEVELOPER_ID_HASH="$NEW"
-codesign() { [[ "${CODESIGN_FAIL:-0}" == 0 ]]; }
+codesign() {
+  [[ "$#" == 3 && "$1" == --display && "$2" == --extract-certificates=* && "$3" == fixture.app ]] || return 1
+  [[ "${CODESIGN_FAIL:-0}" == 0 ]]
+}
 openssl() { printf 'sha1 Fingerprint=%s\n' "$ARTIFACT_HASH"; }
 ARTIFACT_HASH="$NEW"
 verify_developer_id_signature 'fixture.app'

@@ -40,7 +40,7 @@ verify_developer_id_signature() (
     local directory actual
     directory="$(mktemp -d "${TMPDIR:-/tmp}/developer-id-check.XXXXXX")" || exit 2
     trap 'rm -rf "$directory"' EXIT
-    codesign --display --extract-certificates "$directory/cert" "$1" >/dev/null 2>&1 || exit 2
+    codesign --display --extract-certificates="$directory/cert" "$1" >/dev/null 2>&1 || exit 2
     actual="$(openssl x509 -inform DER -in "$directory/cert0" -noout -fingerprint -sha1)" || exit 2
     actual="$(printf '%s' "${actual#*=}" | tr -d ':' | tr '[:lower:]' '[:upper:]')"
     if [[ "$actual" != "$DEVELOPER_ID_HASH" ]]; then
