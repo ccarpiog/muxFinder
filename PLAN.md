@@ -3260,7 +3260,8 @@ interactive `/usr/bin/ssh -- <destination>` there (D24).
     (folder search over Spotlight and Detach other clients, Phases I-10 and I-11; built from
     the `release/0.3.0` branch at I-11b, so none of I-12's work is in it); 0.4.0 (4),
     2026-11-07 (other terminal apps and the in-app update check, Phases I-12 and I-13; built
-    from `main`, the first release that can update itself).
+    from `main`, the first release that can update itself); 0.4.1 (5),
+    2026-12-10 (fix New session's Host tab focus with Keyboard navigation off).
 
 - **D36 — Folder search over Spotlight** (decided by the orchestrator for Phase I-10,
   2026-11-06, from `autoclaude/processed/100-folder-search-spotlight.md`; the core in Phase

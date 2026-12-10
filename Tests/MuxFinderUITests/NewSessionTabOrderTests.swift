@@ -16,10 +16,10 @@ import Testing
 struct NewSessionTabOrderTests {
   /// The New session window over `kind`'s entry point fixture, laid out, its key view loop
   /// computed as AppKit does when a window is first shown (the window asked for a key view);
-  /// then the directory list opens, so views come and the loop must be recalculated. Returns
+  /// then optionally opens the directory list so the loop must be recalculated. Returns
   /// the window, the model and the window's host.
   static func windowWithForm(
-    _ kind: AppLaunchOptions.KeyViewLoopPanel
+    _ kind: AppLaunchOptions.KeyViewLoopPanel, listOpen: Bool = true
   ) async -> (window: NSWindow, model: AppModel, host: NewSessionWindowHost) {
     _ = NSApplication.shared
     let model: AppModel
@@ -30,7 +30,7 @@ struct NewSessionTabOrderTests {
     let host = NewSessionWindowHost(model: model)
     await settle(host)
     host.panel.selectNextKeyView(nil)
-    model.openDirectoryList(highlightingFirst: false)
+    if listOpen { model.openDirectoryList(highlightingFirst: false) }
     await settle(host)
     return (host.panel, model, host)
   } // End of static func windowWithForm(_:)
@@ -58,14 +58,20 @@ struct NewSessionTabOrderTests {
     return editor.delegate as? NSTextField
   }
 
-  /// Sends the action message a Tab (`forward`) or ⇧Tab sends to the field editor, and lets
-  /// the focus settle.
+  /// Sends Tab's (`forward`) or ⇧Tab's field-editor action, or takes the window's native key
+  /// view step for a control, then lets the focus settle.
   static func tab(in window: NSWindow, forward: Bool) async {
-    let editor = window.firstResponder as? NSTextView
-    editor?.doCommand(
-      by: forward ? #selector(NSResponder.insertTab(_:)) : #selector(NSResponder.insertBacktab(_:)))
+    if let editor = window.firstResponder as? NSTextView, editor.isFieldEditor {
+      editor.doCommand(
+        by: forward
+          ? #selector(NSResponder.insertTab(_:)) : #selector(NSResponder.insertBacktab(_:)))
+    } else if forward {
+      window.selectNextKeyView(nil)
+    } else {
+      window.selectPreviousKeyView(nil)
+    }
     try? await Task.sleep(for: .milliseconds(50))
-  }
+  } // End of static func tab(in:forward:)
 
   /// Tab and ⇧Tab (with or without other modifiers) are no panel key, so the key monitor (the
   /// panels' and the New session window's) never takes them: they reach the focused view, and
@@ -140,4 +146,52 @@ struct NewSessionTabOrderTests {
     await Self.tab(in: window, forward: false)
     #expect(Self.editedField(in: window) === name)
   } // End of func tabMovesFromNameToDirectoryAndBack(_:)
+
+  /// Backtab reaches the actual Host control, and Tab returns to Name, with either list state.
+  @Test(
+    "Shift-Tab from Name reaches Host",
+    arguments: AppLaunchOptions.KeyViewLoopPanel.allCases, [false, true])
+  func backtabReachesHost(_ kind: AppLaunchOptions.KeyViewLoopPanel, listOpen: Bool) async throws {
+    let (window, model, host) = await Self.windowWithForm(kind, listOpen: listOpen)
+    defer { host.hide() }
+    let name = try Self.field(NewSessionPanelView.namePrompt, in: window)
+    #expect(window.makeFirstResponder(name))
+    await Self.tab(in: window, forward: false)
+    let picker = try #require(window.firstResponder as? NewSessionHostButton)
+    #expect(picker.canBecomeKeyView)
+    #expect(PanelFirstResponder(picker) == .popUpButton)
+    let selected = try #require(
+      model.newSessionHosts.first { $0.id != model.newSessionDraft.hostID })
+    let index = try #require(model.newSessionHosts.firstIndex { $0.id == selected.id })
+    picker.selectItem(at: index)
+    #expect(picker.sendAction(picker.action, to: picker.target))
+    #expect(model.newSessionDraft.hostID == selected.id)
+    #expect(model.directoryPicker.isOpen == listOpen)
+    await Self.tab(in: window, forward: true)
+    #expect(Self.editedField(in: window) === name)
+  } // End of func backtabReachesHost(_:listOpen:)
+
+  /// Tab eligibility follows availability, not the system's button navigation preference;
+  /// duplicate display names still select distinct hosts, and refreshes follow stable ids.
+  @Test("Host menu focus and selection follow its available hosts")
+  func hostMenuAvailability() {
+    let button = NewSessionHostButton(frame: .zero, pullsDown: false)
+    let first = PreviewFixtures.neptuno
+    var second = PreviewFixtures.saturno
+    second.displayName = first.displayName
+    button.configure(hosts: [first, second], selection: second.id, isEnabled: true)
+    #expect(button.numberOfItems == 2)
+    #expect(button.indexOfSelectedItem == 1)
+    #expect(button.acceptsFirstResponder && button.canBecomeKeyView)
+    #expect(button.accessibilityLabel() == "Host")
+    button.configure(hosts: [second, first], selection: second.id, isEnabled: true)
+    #expect(button.indexOfSelectedItem == 0)
+    button.isHidden = true
+    #expect(!button.canBecomeKeyView)
+    button.isHidden = false
+    button.configure(hosts: [first, second], selection: first.id, isEnabled: false)
+    #expect(!button.acceptsFirstResponder && !button.canBecomeKeyView)
+    button.configure(hosts: [], selection: nil, isEnabled: true)
+    #expect(!button.isEnabled && !button.canBecomeKeyView)
+  } // End of func hostMenuAvailability()
 }

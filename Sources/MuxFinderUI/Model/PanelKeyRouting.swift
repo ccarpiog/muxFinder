@@ -2,7 +2,7 @@ import AppKit
 
 /// The kind of view that has a muxFinder panel's keyboard focus, as the panels' key monitor
 /// tells them apart (PLAN.md Phase I-8, D30): a pop-up button (`NSPopUpButton` or a subclass,
-/// such as SwiftUI's `Picker`, New session's Host picker) or anything else (a text field's
+/// such as New session's `NewSessionHostButton`) or anything else (a text field's
 /// editor, a button, the window itself, nothing).
 public enum PanelFirstResponder: Sendable, Hashable {
   /// An `NSPopUpButton`: AppKit gives it ↑ and ↓ itself (`moveUp(_:)`, `moveDown(_:)`).

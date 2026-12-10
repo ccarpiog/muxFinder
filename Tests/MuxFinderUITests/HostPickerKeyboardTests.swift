@@ -238,11 +238,10 @@ struct MenuTrackingObserverTests {
 
 /// New session's Host picker writes the host through its binding (PLAN.md Phase I-8, D31). A
 /// click, the keyboard (Space or an arrow, then Return in the open menu) and VoiceOver all pick
-/// through AppKit's own pop-up menu, which sets the pop-up button's selection; SwiftUI then
+/// through AppKit's own pop-up menu, which sets the pop-up button's selection; the picker then
 /// writes it through the picker's binding, `$model.newSessionDraft.hostID`, so a pick acts the
-/// same whatever made it. (A window that is never shown gets no AppKit pop-up button from
-/// SwiftUI, so the binding is driven here as the picker drives it; the real picker's class is
-/// read by `--preview-key-view-loop`.)
+/// same whatever made it. The model's binding is driven here; `NewSessionTabOrderTests` also
+/// exercises the native control's action in the real form.
 @Suite("New session: the Host picker's binding")
 @MainActor
 struct HostPickerBindingTests {

@@ -100,9 +100,9 @@ struct DetachOtherClientsPanelView: View {
 /// directory with its directory list (`DirectoryFieldView`, PLAN.md D31), the creation's state
 /// (a collision offers "Open existing"), "Cancel" (`AppModel.closeNewSession()`) and "Create".
 /// The live window asks for the name field to take the focus at each fresh opening
-/// (`AppModel.newSessionFocusRequests`). Tab and ⇧Tab move between Name and Directory (with
-/// macOS's keyboard navigation on, through the host picker, the directory list button, Cancel
-/// and Create too) by AppKit's own key view loop, which the window recalculates
+/// (`AppModel.newSessionFocusRequests`). Tab and ⇧Tab move through Host, Name and Directory
+/// (with macOS's keyboard navigation on, through the directory list button, Cancel and Create
+/// too) by AppKit's own key view loop, which the window recalculates
 /// (`NewSessionPanel`, PLAN.md Phase I-6). The host picker is AppKit's pop-up button: focused,
 /// it gets Space, ↑, ↓ and ⌥↓ as AppKit handles them, and its open menu every key (the
 /// window's key monitor leaves them, `PanelKeyRoute`, PLAN.md Phase I-8); a host picked by
@@ -123,10 +123,9 @@ struct NewSessionPanelView: View {
   var body: some View {
     let draft = model.newSessionDraft
     VStack(alignment: .leading, spacing: 10) {
-      Picker("Host", selection: $model.newSessionDraft.hostID) {
-        ForEach(model.newSessionHosts) { host in
-          Text(host.displayName).tag(Optional(host.id))
-        }
+      HStack {
+        Text("Host")
+        NewSessionHostPicker(hosts: model.newSessionHosts, selection: $model.newSessionDraft.hostID)
       }
       .disabled(draft.isBusy)
       field(

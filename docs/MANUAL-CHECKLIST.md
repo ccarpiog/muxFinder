@@ -486,7 +486,7 @@ no unattended run may press a key.
      `'=muxfinder-test-tab2'`).
 - **Expect:** 1: Tab puts the cursor in Directory and ⇧Tab back in Name, with no beep; Return
   creates the session in the directory typed, the window closes, and the session opens. 2:
-  with keyboard navigation off, Tab and ⇧Tab go only between Name and Directory; with it on,
+  with keyboard navigation off, Tab and ⇧Tab move through Host, Name and Directory; with it on,
   Tab goes Name, Directory, the list's button, Cancel, Create, the Host picker, Name (⇧Tab the
   other way), a focus ring on each. Tab never closes the window or reaches anything outside
   the form (not its close button). With the list open, Tab moves on and the list stays open
@@ -571,7 +571,7 @@ so what AppKit's pop-up button does with each key is yours to see.
   and the window stays (a second Esc would close it). 5: the session is created on the host
   picked, the window closes, and the session opens. 6: the same in the window opened from the
   switcher (Esc in step 3 closes only the menu). 7: with keyboard navigation off, ⇧Tab from
-  Name goes to Directory (Host is skipped).
+  Name reaches Host; Space opens the host menu and Tab returns to Name after picking a host.
 - **Undo:** step 8; set keyboard navigation back as you had it.
 
 ## 23. The New session window and a folder dropped from Finder

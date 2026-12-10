@@ -199,9 +199,9 @@ are stored.
 - **Keys:** ↑/↓ select, Return opens, ⌘F search (host or session name), ⌘R refresh, ⌘N new
   session (its own window), ⌘, Settings, Esc closes. In the New session window, Tab and ⇧Tab
   move between Name and Directory, typing in Directory filters the directory list and
-  searches the host's folders, ⌥↓ opens it, Return creates, and Esc closes the list and then the window, as ⌘W does (below); with
-  macOS's keyboard navigation on, ⇧Tab from Name reaches the Host picker, where Space opens
-  the host menu.
+  searches the host's folders, ⌥↓ opens it, Return creates, and Esc closes the list and then the
+  window, as ⌘W does (below). ⇧Tab from Name reaches the Host picker, where Space opens the
+  host menu, regardless of macOS's keyboard navigation setting.
 - **Open a session:** click it (or Return). muxFinder checks the session is still the one
   listed, opens a dedicated iTerm2 tab that runs its helper, which attaches with `tmux -CC`
   (locally, or through `ssh -t` to the host), confirms the new tmux connection through iTerm2's
@@ -272,8 +272,8 @@ are stored.
   the field holds (typing in the field takes the highlight away). Opened with the button or
   ⌥↓, the list stays open while you type, saying "No matching directories" when nothing
   matches. Tab and ⇧Tab
-  move between Name and Directory; with macOS's keyboard navigation on (System Settings ›
-  Keyboard) they also reach the Host picker, the list's button (Space opens it), Cancel and
+  move through Host, Name and Directory; with macOS's keyboard navigation on (System Settings ›
+  Keyboard) they also reach the list's button (Space opens it), Cancel and
   Create, in reading order. Tab with the list open moves on and leaves the list open. On the
   Host picker the keys are macOS's own: Space opens the host menu (↑ and ↓ go to the picker
   too, as macOS handles them), where ↑/↓ move, Return or Space picks and Esc closes only the
