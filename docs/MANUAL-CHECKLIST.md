@@ -35,8 +35,9 @@ started it.
   `/Applications`. If the onboarding window opens, do item 6 first. With at least one host
   turned on, click the menu bar icon (a terminal symbol).
 - **Expect:** macOS asks whether "muxFinder" may control "iTerm2", with muxFinder's reason
-  ("muxFinder asks iTerm2 for access to its Python API, so it can open your tmux sessions in
-  iTerm2."). Allow: the popover lists hosts and sessions and nothing asks again. Don't Allow:
+  ("muxFinder controls the terminal app you chose, such as iTerm2, Terminal or Ghostty, so it
+  can open your tmux sessions in it."). Allow: the popover lists hosts and sessions and nothing
+  asks again. Don't Allow:
   opening a session fails with an explanation and "Open Automation settings", which opens
   System Settings › Privacy & Security › Automation. With the Python API off, the popover shows
   a notice with "How to turn it on".
@@ -863,8 +864,9 @@ in the results.
   the last step explains plain mode ("muxFinder opens each session in a new Terminal window
   with plain tmux: …") with the permission line ("macOS asks once, the first time muxFinder
   opens a Terminal window. …"), and no step asks for iTerm2's Python API. The Open asks once
-  whether "muxFinder" may control "Terminal"; allowed, it opens in a new Terminal window and
-  confirms. Nothing tries to start iTerm2.
+  whether "muxFinder" may control "Terminal", with the same reason as in item 2 (one text for
+  every terminal); allowed, it opens in a new Terminal window and confirms. Nothing tries to
+  start iTerm2.
 - **Undo:** item 13 (`scripts/uninstall.sh`); end the test session with
   `/opt/homebrew/bin/tmux kill-session -t '=muxfinder-test-ui'`.
 

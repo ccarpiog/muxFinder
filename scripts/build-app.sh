@@ -121,7 +121,7 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
   <key>MuxFinderScriptInterface</key>
   <integer>1</integer>
   <key>NSAppleEventsUsageDescription</key>
-  <string>muxFinder asks iTerm2 for access to its Python API, so it can open your tmux sessions in iTerm2.</string>
+  <string>muxFinder controls the terminal app you chose, such as iTerm2, Terminal or Ghostty, so it can open your tmux sessions in it.</string>
   <key>NSHighResolutionCapable</key>
   <true/>
   <key>NSPrincipalClass</key>
